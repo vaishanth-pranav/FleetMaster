@@ -1,0 +1,10 @@
+name = "drivesmart-rentals-api"
+main = "src/index.ts"
+compatibility_date = "2025-07-18"
+type = "service"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "drivesmart_rentals"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "migrations"

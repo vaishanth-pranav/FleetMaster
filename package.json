@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "vite",
     "server:dev": "wrangler dev --config server/wrangler.toml",
-    "server:migrate": "wrangler d1 migrations apply drivesmart_rentals --config server/wrangler.toml",
-    "server:seed": "wrangler d1 execute drivesmart_rentals --file server/migrations/0002_seed.sql --config server/wrangler.toml",
+    "server:migrate": "wrangler d1 migrations apply drivesmart_rentals_v2 --config server/wrangler.toml",
+    "server:seed": "wrangler d1 execute drivesmart_rentals_v2 --file server/migrations/0002_seed.sql --config server/wrangler.toml",
     "server:deploy": "wrangler deploy --config server/wrangler.toml",
     "build": "vite build",
     "build:dev": "vite build --mode development",

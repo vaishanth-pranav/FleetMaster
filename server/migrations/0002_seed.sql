@@ -10,12 +10,12 @@ INSERT INTO users (id, name, email, role, phone, avatar, createdAt) VALUES
   ('9', 'Admin Manager', 'manager@fleetmaster.com', 'admin', '+1 212 555 0199', NULL, '2024-01-01');
 
 INSERT INTO branches (id, name, address, city, state, phone, email, openingHours, vehicleCount) VALUES
-  ('1', 'Downtown Hub', '123 Main Street', 'New York', 'NY', '+1 212 555 0100', 'downtown@fleetmaster.com', '8:00 AM - 8:00 PM', 45),
-  ('2', 'Airport Terminal', 'JFK Airport Terminal 4', 'New York', 'NY', '+1 212 555 0200', 'airport@fleetmaster.com', '24/7', 60),
-  ('3', 'Brooklyn Center', '456 Atlantic Ave', 'Brooklyn', 'NY', '+1 718 555 0300', 'brooklyn@fleetmaster.com', '7:00 AM - 9:00 PM', 35),
-  ('4', 'Manhattan Midtown', '789 5th Avenue', 'New York', 'NY', '+1 212 555 0400', 'midtown@fleetmaster.com', '8:00 AM - 10:00 PM', 50),
-  ('5', 'Queens Plaza', '321 Queens Blvd', 'Queens', 'NY', '+1 718 555 0500', 'queens@fleetmaster.com', '7:00 AM - 9:00 PM', 30),
-  ('6', 'Long Island Hub', '654 Hempstead Tpke', 'Hempstead', 'NY', '+1 516 555 0600', 'longisland@fleetmaster.com', '8:00 AM - 8:00 PM', 40);
+  ('1', 'Downtown Hub', '123 Main Street', 'New York', 'NY', '+1 212 555 0100', 'downtown@fleetmaster.com', '8:00 AM - 8:00 PM', 3),
+  ('2', 'Airport Terminal', 'JFK Airport Terminal 4', 'New York', 'NY', '+1 212 555 0200', 'airport@fleetmaster.com', '24/7', 3),
+  ('3', 'Brooklyn Center', '456 Atlantic Ave', 'Brooklyn', 'NY', '+1 718 555 0300', 'brooklyn@fleetmaster.com', '7:00 AM - 9:00 PM', 2),
+  ('4', 'Manhattan Midtown', '789 5th Avenue', 'New York', 'NY', '+1 212 555 0400', 'midtown@fleetmaster.com', '8:00 AM - 10:00 PM', 2),
+  ('5', 'Queens Plaza', '321 Queens Blvd', 'Queens', 'NY', '+1 718 555 0500', 'queens@fleetmaster.com', '7:00 AM - 9:00 PM', 1),
+  ('6', 'Long Island Hub', '654 Hempstead Tpke', 'Hempstead', 'NY', '+1 516 555 0600', 'longisland@fleetmaster.com', '8:00 AM - 8:00 PM', 1);
 
 INSERT INTO vehicle_types (id, name, description, pricePerDay, pricePerHour) VALUES
   ('1', 'Economy', 'Fuel-efficient compact cars', 45, 8),
@@ -78,8 +78,8 @@ INSERT INTO maintenance_records (id, vehicleId, vehicleName, type, description, 
   ('6', '10', 'Chevrolet Traverse', 'Repair', 'Transmission fluid service', 320, '2024-02-20', NULL, 'in_progress', 'Michael Brown');
 
 INSERT INTO damage_reports (id, vehicleId, vehicleName, bookingId, customerId, customerName, description, severity, repairCost, images, reportedAt, status) VALUES
-  ('1', '4', 'Hyundai Elantra', '2', '3', 'Mike Johnson', 'Minor scratch on rear bumper', 'minor', 150, '[]', '2024-02-13', 'under_review'),
-  ('2', '1', 'Toyota Camry', '1', '2', 'Sarah Customer', 'Cracked windshield from road debris', 'moderate', 450, '[]', '2024-02-06', 'resolved'),
+  ('1', '1', 'Toyota Camry', '2', '3', 'Mike Johnson', 'Minor scratch on rear bumper', 'minor', 150, '[]', '2024-02-13', 'under_review'),
+  ('2', '3', 'BMW 5 Series', '1', '2', 'Sarah Customer', 'Cracked windshield from road debris', 'moderate', 450, '[]', '2024-02-06', 'resolved'),
   ('3', '9', 'Nissan Altima', '9', '3', 'Mike Johnson', 'Minor dent on driver door', 'minor', 200, '[]', '2024-02-08', 'resolved'),
   ('4', '7', 'Toyota Sienna', '4', '2', 'Sarah Customer', 'Scuff mark on front bumper', 'minor', 120, '[]', '2024-02-18', 'under_review');
 
@@ -102,27 +102,27 @@ INSERT INTO notifications (id, userId, title, message, type, read, createdAt) VA
   ('6', '9', 'Booking Completed', 'Booking #3 completed by Emily Davis - Tesla Model 3', 'booking', 1, '2024-01-26');
 
 INSERT INTO dashboard_stats (id, totalVehicles, availableVehicles, activeRentals, monthlyRevenue, revenueGrowth, totalCustomers, customerGrowth, vehiclesInMaintenance, pendingBookings, completedBookings, averageRating) VALUES
-  ('1', 12, 8, 3, 15840, 22.5, 234, 12.8, 2, 4, 58, 4.85);
+  ('1', 12, 10, 2, 4835, 161.4, 7, 0, 1, 2, 4, 4.81);
 
 INSERT INTO booking_trends (id, month, bookings, revenue) VALUES
-  ('1', 'Jan', 42, 8500),
-  ('2', 'Feb', 72, 15840),
-  ('3', 'Mar', 58, 12400),
-  ('4', 'Apr', 68, 14200),
-  ('5', 'May', 75, 16800),
-  ('6', 'Jun', 82, 18900);
+  ('1', 'Jan', 3, 1850),
+  ('2', 'Feb', 7, 4835),
+  ('3', 'Mar', 0, 0),
+  ('4', 'Apr', 0, 0),
+  ('5', 'May', 0, 0),
+  ('6', 'Jun', 0, 0);
 
 INSERT INTO vehicle_type_distribution (id, name, value, color) VALUES
-  ('1', 'Sedan', 35, '#000000'),
-  ('2', 'SUV', 28, '#333333'),
-  ('3', 'Luxury', 18, '#666666'),
-  ('4', 'Economy', 12, '#999999'),
-  ('5', 'Van', 7, '#CCCCCC');
+  ('1', 'Sedan', 3, '#000000'),
+  ('2', 'SUV', 3, '#333333'),
+  ('3', 'Luxury', 3, '#666666'),
+  ('4', 'Economy', 2, '#999999'),
+  ('5', 'Van', 1, '#CCCCCC');
 
 INSERT INTO revenue_by_branch (id, branch, revenue) VALUES
-  ('1', 'Downtown Hub', 32500),
-  ('2', 'Airport Terminal', 48900),
-  ('3', 'Brooklyn Center', 21400),
-  ('4', 'Manhattan Midtown', 42300),
-  ('5', 'Queens Plaza', 18600),
-  ('6', 'Long Island Hub', 16500);
+  ('1', 'Downtown Hub', 1526),
+  ('2', 'Airport Terminal', 2927),
+  ('3', 'Brooklyn Center', 270),
+  ('4', 'Manhattan Midtown', 780),
+  ('5', 'Queens Plaza', 144),
+  ('6', 'Long Island Hub', 1038);

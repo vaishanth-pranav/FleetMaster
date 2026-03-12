@@ -4,6 +4,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import AdminRoute from "@/components/auth/AdminRoute";
 
 // Customer Pages
 import LandingPage from "./pages/LandingPage";
@@ -43,19 +45,24 @@ const App = () => (
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/vehicles" element={<VehiclesPage />} />
             <Route path="/vehicles/:id" element={<VehicleDetailsPage />} />
-            <Route path="/booking/:vehicleId" element={<BookingPage />} />
-            <Route path="/payment" element={<PaymentPage />} />
-            <Route path="/my-bookings" element={<MyBookingsPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
+
+            <Route element={<ProtectedRoute />}>
+              <Route path="/booking/:vehicleId" element={<BookingPage />} />
+              <Route path="/payment" element={<PaymentPage />} />
+              <Route path="/my-bookings" element={<MyBookingsPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+            </Route>
 
             {/* Admin Routes */}
-            <Route path="/admin" element={<AdminDashboard />} />
-            <Route path="/admin/vehicles" element={<VehicleManagement />} />
-            <Route path="/admin/bookings" element={<BookingManagement />} />
-            <Route path="/admin/branches" element={<BranchManagement />} />
-            <Route path="/admin/maintenance" element={<MaintenanceLogs />} />
-            <Route path="/admin/damage-reports" element={<DamageReportsPage />} />
-            <Route path="/admin/payments" element={<PaymentsOverview />} />
+            <Route element={<AdminRoute />}>
+              <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/admin/vehicles" element={<VehicleManagement />} />
+              <Route path="/admin/bookings" element={<BookingManagement />} />
+              <Route path="/admin/branches" element={<BranchManagement />} />
+              <Route path="/admin/maintenance" element={<MaintenanceLogs />} />
+              <Route path="/admin/damage-reports" element={<DamageReportsPage />} />
+              <Route path="/admin/payments" element={<PaymentsOverview />} />
+            </Route>
 
             {/* Catch-all */}
             <Route path="*" element={<NotFound />} />

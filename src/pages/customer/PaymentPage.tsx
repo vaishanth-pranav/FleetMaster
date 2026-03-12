@@ -64,6 +64,16 @@ export default function PaymentPage() {
   }
 
   const handlePayment = async () => {
+    if (!user) {
+      toast({
+        title: 'Authentication Required',
+        description: 'Please sign in to complete your booking.',
+        variant: 'destructive',
+      });
+      navigate('/login', { state: { from: '/payment' } });
+      return;
+    }
+
     if (paymentMethod === 'card') {
       if (!cardNumber || !cardExpiry || !cardCvv || !cardName) {
         toast({
@@ -89,14 +99,7 @@ export default function PaymentPage() {
     // Simulate payment processing
     await new Promise(resolve => setTimeout(resolve, 2000));
 
-    const customerName = user?.name || 'Guest User';
-    const customerEmail = user?.email || 'guest@example.com';
-    const customerId = user?.id || 'guest';
-
     const booking = await api.createBooking({
-      customerId,
-      customerName,
-      customerEmail,
       vehicleId: bookingData.vehicleId,
       vehicleName: bookingData.vehicleName,
       vehicleImage: bookingData.vehicleImage,
@@ -124,8 +127,6 @@ export default function PaymentPage() {
 
     await api.createPayment({
       bookingId: booking.id,
-      customerId,
-      customerName,
       amount: bookingData.totalAmount,
       method: methodMap[paymentMethod] || 'Card',
       status: 'completed',

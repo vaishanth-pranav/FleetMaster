@@ -72,11 +72,29 @@ export default function BookingManagement() {
     cancelled: 'bg-destructive/10 text-destructive border-destructive/20',
   };
 
-  const handleStatusChange = (bookingId: string, newStatus: string) => {
-    toast({
-      title: 'Booking Updated',
-      description: `Booking status changed to ${newStatus}`,
-    });
+  const handleStatusChange = async (bookingId: string, newStatus: Booking['status']) => {
+    try {
+      const updated = await api.updateBookingStatus(bookingId, newStatus);
+      setBookings(prev => prev.map(booking => (
+        booking.id === bookingId ? { ...booking, status: updated.status } : booking
+      )));
+      setSelectedBooking(prev => {
+        if (!prev || prev.id !== bookingId) {
+          return prev;
+        }
+        return { ...prev, status: updated.status };
+      });
+      toast({
+        title: 'Booking Updated',
+        description: `Booking status changed to ${newStatus}`,
+      });
+    } catch {
+      toast({
+        title: 'Update Failed',
+        description: 'Could not save booking status to the database.',
+        variant: 'destructive',
+      });
+    }
   };
 
   return (

@@ -22,7 +22,7 @@ This app now uses a Cloudflare Worker API with D1. The Worker lives in [server/]
 
 1. Install Wrangler: `npm i -g wrangler`
 2. Login: `wrangler login`
-3. Create the D1 database: `wrangler d1 create drivesmart_rentals`
+3. Create the D1 database: `wrangler d1 create drivesmart_rentals_v2`
 4. Update the `database_id` in [server/wrangler.toml](server/wrangler.toml)
 
 ### Migrations and seed data

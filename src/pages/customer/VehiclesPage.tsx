@@ -110,7 +110,7 @@ export default function VehiclesPage() {
     }
 
     return result;
-  }, [searchQuery, selectedType, selectedBranch, selectedTransmission, selectedFuelType, priceRange, sortBy]);
+  }, [vehicles, searchQuery, selectedType, selectedBranch, selectedTransmission, selectedFuelType, priceRange, sortBy]);
 
   const toggleTransmission = (transmission: string) => {
     setSelectedTransmission(prev =>

@@ -7,10 +7,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomerLayout from '@/components/layouts/CustomerLayout';
 import { api } from '@/lib/api';
 import type { Booking } from '@/lib/types';
-import { useAuth } from '@/contexts/AuthContext';
 
 export default function MyBookingsPage() {
-  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('all');
   const [bookings, setBookings] = useState<Booking[]>([]);
 
@@ -31,13 +29,9 @@ export default function MyBookingsPage() {
     };
   }, []);
 
-  // Filter bookings for current user (using mock data)
-  const userEmail = user?.email || 'sarah@email.com';
-  const userBookings = bookings.filter(b => b.customerEmail === userEmail);
-
   const filteredBookings = activeTab === 'all' 
-    ? userBookings 
-    : userBookings.filter(b => b.status === activeTab);
+    ? bookings 
+    : bookings.filter(b => b.status === activeTab);
 
   const statusColors: Record<string, string> = {
     pending: 'bg-muted text-muted-foreground',
@@ -48,11 +42,11 @@ export default function MyBookingsPage() {
   };
 
   const statusCounts = {
-    all: userBookings.length,
-    pending: userBookings.filter(b => b.status === 'pending').length,
-    confirmed: userBookings.filter(b => b.status === 'confirmed').length,
-    active: userBookings.filter(b => b.status === 'active').length,
-    completed: userBookings.filter(b => b.status === 'completed').length,
+    all: bookings.length,
+    pending: bookings.filter(b => b.status === 'pending').length,
+    confirmed: bookings.filter(b => b.status === 'confirmed').length,
+    active: bookings.filter(b => b.status === 'active').length,
+    completed: bookings.filter(b => b.status === 'completed').length,
   };
 
   return (

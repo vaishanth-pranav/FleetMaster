@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "migrate": "wrangler d1 migrations apply drivesmart_rentals"
+    "migrate": "wrangler d1 migrations apply drivesmart_rentals_v2"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250110.0",

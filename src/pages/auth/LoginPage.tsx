@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Car, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,6 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { login } = useAuth();
   const { toast } = useToast();
   
@@ -40,11 +41,12 @@ export default function LoginPage() {
         title: 'Welcome back!',
         description: result.message,
       });
-      // Redirect based on role
-      if (email.includes('admin')) {
+
+      const fromPath = (location.state as { from?: string } | null)?.from;
+      if (result.role === 'admin') {
         navigate('/admin');
       } else {
-        navigate('/');
+        navigate(fromPath || '/');
       }
     } else {
       toast({
@@ -135,9 +137,8 @@ export default function LoginPage() {
           <div className="mt-8 p-4 rounded-xl bg-muted/50 border border-border">
             <p className="text-sm font-medium mb-2">Demo Credentials:</p>
             <div className="space-y-1 text-sm text-muted-foreground">
-              <p><span className="font-medium">Admin:</span> admin@fleetmaster.com</p>
-              <p><span className="font-medium">Customer:</span> sarah@email.com</p>
-              <p className="text-xs mt-2">(Any password works for demo)</p>
+              <p><span className="font-medium">Admin:</span> admin@fleetmaster.com / Admin@123</p>
+              <p><span className="font-medium">Customer:</span> sarah@email.com / Customer@123</p>
             </div>
           </div>
         </div>

@@ -105,11 +105,21 @@ export default function VehicleManagement() {
     maintenance: 'badge-maintenance',
   };
 
-  const handleStatusChange = (vehicleId: string, newStatus: string) => {
-    toast({
-      title: 'Status Updated',
-      description: `Vehicle status changed to ${newStatus}`,
-    });
+  const handleStatusChange = async (vehicleId: string, newStatus: string) => {
+    try {
+      const updated = await api.updateVehicleStatus(vehicleId, newStatus);
+      setVehicles(prev => prev.map(v => v.id === vehicleId ? { ...v, status: updated.status } : v));
+      toast({
+        title: 'Status Updated',
+        description: `Vehicle status changed to ${newStatus}`,
+      });
+    } catch {
+      toast({
+        title: 'Update Failed',
+        description: 'Could not save status change to the database.',
+        variant: 'destructive',
+      });
+    }
   };
 
   const resetForm = () => {
